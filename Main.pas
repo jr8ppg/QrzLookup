@@ -366,7 +366,10 @@ begin
 end;
 
 procedure TformMain.timerWtCheckTimer(Sender: TObject);
+var
+   fPrevEnabled: Boolean;
 begin
+   fPrevEnabled := timerWtCheck.Enabled;
    timerWtCheck.Enabled := False;
    try
    try
@@ -410,7 +413,7 @@ begin
       end;
    end;
    finally
-      timerWtCheck.Enabled := True;
+      timerWtCheck.Enabled := fPrevEnabled;
    end;
 end;
 
@@ -454,6 +457,7 @@ begin
             SetEnable(False);
             StatusBar1.Panels[3].Text := strResult;
          end;
+         timerWtCheck.Enabled := True;
       end
       else begin
          ToggleSwitch1.State := tssOff;
@@ -464,6 +468,7 @@ begin
          if FLinkLogger = 4 then begin
             StopN1mmUdpServer();
          end;
+         timerWtCheck.Enabled := False;
       end;
    except
       on E: Exception do begin
@@ -1607,7 +1612,6 @@ procedure TformMain.BuildCustomList();
 var
    i: Integer;
    slLine: TStringList;
-   listitem: TListItem;
    obj: TStationInfo;
 begin
    slLine := TStringList.Create();

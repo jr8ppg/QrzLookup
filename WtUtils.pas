@@ -24,6 +24,7 @@ type
     function SplitBitmap(srcbitmap: TBitmap): TBitmapArray;
     function findchar(bmp: TBitmap): Char;
     function bmpcmp(bmp1, bmp2: TBitmap): Boolean;
+    function FindWindow(): HWND;
   public
     constructor Create();
     destructor Destroy(); override;
@@ -121,13 +122,30 @@ function TWtUtils.IsWtPresent(): Boolean;
 var
    wnd: HWND;
 begin
-   wnd := FindWindow('AfxFrameOrView80s', nil);
+   wnd := FindWindow();
    if wnd = 0 then begin
       Result := False;
    end
    else begin
       Result := True;
    end;
+end;
+
+function TWtUtils.FindWindow(): HWND;
+var
+   wnd: HWND;
+   i: Integer;
+const
+   wndclasses: array[0..1] of string = ( 'AfxFrameOrView140s', 'AfxFrameOrView80s' );
+begin
+   for i := Low(wndclasses) to High(wndclasses) do begin
+      wnd :=  Winapi.Windows.FindWindow(PChar(wndclasses[i]), nil);
+      if wnd <> 0 then begin
+         Result := wnd;
+         Exit;
+      end;
+   end;
+   Result := 0;
 end;
 
 function TWtUtils.GetCallsign(): string;
@@ -147,7 +165,7 @@ var
    {$ENDIF}
 begin
    hWtDC := 0;
-   FWndWt := FindWindow('AfxFrameOrView80s', nil);
+   FWndWt := FindWindow();
    if FWndWt = 0 then begin
 //      MessageBox(Self.Handle, 'WT‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ', 'WtTest', MB_OK or MB_ICONEXCLAMATION);
       Result := '';

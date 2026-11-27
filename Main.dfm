@@ -33,8 +33,6 @@ object formMain: TformMain
     OnMouseWheelDown = StringGrid1MouseWheelDown
     OnMouseWheelUp = StringGrid1MouseWheelUp
     OnTopLeftChanged = StringGrid1TopLeftChanged
-    ExplicitWidth = 394
-    ExplicitHeight = 95
   end
   object StatusBar1: TStatusBar
     Left = 0
@@ -58,8 +56,6 @@ object formMain: TformMain
         Alignment = taCenter
         Width = 100
       end>
-    ExplicitTop = 125
-    ExplicitWidth = 394
   end
   object Panel1: TPanel
     Left = 0
@@ -69,7 +65,6 @@ object formMain: TformMain
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 2
-    ExplicitWidth = 394
     DesignSize = (
       398
       30)
@@ -127,6 +122,7 @@ object formMain: TformMain
     end
   end
   object timerWtCheck: TTimer
+    Enabled = False
     Interval = 500
     OnTimer = timerWtCheckTimer
     Left = 448
